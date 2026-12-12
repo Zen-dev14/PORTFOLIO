@@ -203,8 +203,8 @@
 
             <article class="work-card">
                 <h3>Project Evaluation &amp; Grading Sheet</h3>
-                <button class="work-thumb cover" data-full="assets/final-grading-1.jpg,assets/final-grading-2.jpg" aria-label="View Project Evaluation and Grading Sheet (2 pages)">
-                    <img src="assets/final-grading-1.jpg" alt="Project Evaluation and Grading Sheet Matrix">
+                <button class="work-thumb cover" data-full="assets/grading-sheet-page-1.jpg,assets/grading-sheet-page-2.jpg" aria-label="View Project Evaluation and Grading Sheet (2 pages)">
+                    <img src="assets/grading-sheet-page-1.jpg" alt="Project Evaluation and Grading Sheet Matrix">
                     <span class="page-badge">2 pages</span>
                     <span class="view-hint">Click to view</span>
                 </button>
@@ -212,8 +212,8 @@
 
             <article class="work-card">
                 <h3>Faculty QA Evaluation Form</h3>
-                <button class="work-thumb cover" data-full="assets/final-qa-1.jpg,assets/final-qa-2.jpg" aria-label="View Faculty QA Evaluation Form (2 pages)">
-                    <img src="assets/final-qa-1.jpg" alt="Faculty Quality Assurance Evaluation Form">
+                <button class="work-thumb cover" data-full="assets/qa-form-page-1.jpg,assets/qa-form-page-2.jpg" aria-label="View Faculty QA Evaluation Form (2 pages)">
+                    <img src="assets/qa-form-page-1.jpg" alt="Faculty Quality Assurance Evaluation Form">
                     <span class="page-badge">2 pages</span>
                     <span class="view-hint">Click to view</span>
                 </button>
@@ -247,10 +247,15 @@
     document.querySelectorAll('.work-thumb[data-full]').forEach(btn => {
         btn.addEventListener('click', () => {
             pages.innerHTML = '';
-            btn.dataset.full.split(',').forEach((src, i) => {
+            const list = btn.dataset.full.split(',');
+            list.forEach((src, i) => {
+                const label = document.createElement('p');
+                label.className = 'page-label';
+                label.textContent = list.length > 1 ? 'Page ' + (i + 1) + ' of ' + list.length : '';
                 const img = document.createElement('img');
                 img.src = src.trim();
-                img.alt = 'Full image, page ' + (i + 1);
+                img.alt = 'Page ' + (i + 1);
+                if (label.textContent) pages.appendChild(label);
                 pages.appendChild(img);
             });
             lightbox.classList.add('open');
