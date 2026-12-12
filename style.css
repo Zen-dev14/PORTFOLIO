@@ -483,8 +483,18 @@ header {
     border: 1px solid #222;
 }
 
-.lightbox-pages img + img {
-    margin-top: 20px;
+.page-label {
+    max-width: 1000px;
+    margin: 0 auto 10px;
+    color: #bbb;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.lightbox-pages img + .page-label {
+    margin-top: 35px;
 }
 
 .lightbox-close {
